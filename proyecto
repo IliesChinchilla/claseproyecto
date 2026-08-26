@@ -1,0 +1,90 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+void clasificarNota(double nota) {
+    if (nota>100 || nota<0) {
+        cout << "Nota Invalida" << endl;
+    } else if (nota >= 90) {
+        cout << "Excelente" << endl;
+    } else if (nota >= 70) {
+        cout << "Aprobado" << endl;
+    } else if (nota<=69){
+        cout << "Reprobado" << endl;
+    }
+}
+
+void aplicarCurva(double notas[], int n) {
+    for (int i=0 ; i < n ; i++) {
+        notas[i] = notas[i] + 5
+    }
+}
+
+
+int main() {
+
+    double nota1 = 0;
+    double nota2 = 0;
+    double nota3 = 0;
+    double nota4 = 0;
+    double nota5 = 0;
+
+    cout << "ingrese sus notas" << endl;
+    cin >> nota1 >> nota2 >> nota3 >> nota4 >> nota5;
+    double notas[5] = {nota1, nota2, nota3, nota4, nota5};
+    int n = 5;
+
+    //PROMEDIO
+
+    double suma = 0;
+    for (int i=0 ; i < n; i++) {
+        suma = suma + notas[i];
+    }
+    double promedio = suma / n;
+    cout << "su promedio es: "<< promedio << endl;
+
+
+
+
+    // NOTA MAYOR Y MENOR, APROBADO Y REPROBADO
+
+    double NotaMayor = 0;
+    double NotaMenor = 100;
+    double aprobado = 0;
+    double reprobado = 0;
+
+
+    for ( int i = 1 ; i < n; i++) {
+        if (notas[i]>NotaMayor) {
+            NotaMayor = notas[i];
+        }else if (notas[i]<NotaMenor) {
+            NotaMenor = notas[i];
+        }
+        if (notas[i]>= 70) {
+            aprobado = aprobado + 1;
+        } else {
+            reprobado = reprobado + 1;
+        }
+
+    }
+    cout << "su nota mayor es: " << NotaMayor << endl;
+    cout << "su nota menor es: " << NotaMenor << endl;
+    cout << "tiene "<< aprobado <<" notas aprobadas" <<  endl;
+    cout << "tiene "<< reprobado <<" notas reprobadas" <<  endl;
+
+
+
+    // Funcion clasificacion
+
+    for ( int i = 0 ; i < n ; i++) {
+        clasificarNota(notas[i]);
+    }
+
+
+
+
+
+
+
+
+
